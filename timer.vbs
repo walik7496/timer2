@@ -2,20 +2,20 @@ Option Explicit
 
 Dim inputTime, minutesToWait, millisecondsToWait
 
-' Запитуємо час у хвилинах
-inputTime = InputBox("Введіть час таймера ( у хвилинах ):", "Таймер у фоні", "5")
+' We ask for the time in minutes
+inputTime = InputBox("Enter the timer time ( in minutes ):", "TimerВі", "5")
 
 If IsNumeric(inputTime) And CDbl(inputTime) > 0 Then
     minutesToWait = CDbl(inputTime)
     
-    ' Переводимо хвилини у мілісекунди (1 хв = 60000 мс)
+    ' Convert minutes to milliseconds ( 1 min = 60000 ms )
     millisecondsToWait = minutesToWait * 60 * 1000
     
-    ' Скрипт "засинає" у фоні на вказаний час і не споживає ресурсів
+    ' The script "sleeps" in the background for the specified time and does not consume resources
     WScript.Sleep millisecondsToWait
     
-    ' Коли час виходить — з'являється вікно
-    MsgBox "Час вийшов!" & vbCrLf & "Минуло хвилин: " & minutesToWait, 64, "Таймер завершено"
+    ' When time runs out, a window appears
+    MsgBox "The time is up!" & vbCrLf & "Minutes passed: " & minutesToWait, 64, "Timer completed"
 ElseIf inputTime <> "" Then
-    MsgBox "Будь ласка, введіть коректне число!", 16, "Помилка"
+    MsgBox "Please enter the correct number!", 16, "Error"
 End If
